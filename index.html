@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VanillaPlay 2.0 — Minecraft SMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent-hover: #2ea043;
+      --purple: #8957e5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    /* Шапка */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    nav a { margin-left: 20px; color: var(--muted); font-size: 0.95rem; transition: 0.2s; }
+    nav a:hover { color: var(--text); }
+
+    /* Главный экран */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      color: var(--muted);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8b949e;
+    }
+    .dot.online { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+    h1 { font-size: 3rem; font-weight: 800; margin-bottom: 16px; }
+    .subtitle { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 32px; }
+
+    .ip-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ip-text {
+      padding: 14px 20px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 22px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .copy-btn:hover { background: var(--accent-hover); }
+
+    .socials { margin-top: 24px; display: flex; justify-content: center; gap: 12px; }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--muted); }
+
+    /* Секции */
+    section { padding: 50px 0; }
+    h2 { font-size: 1.8rem; margin-bottom: 24px; text-align: center; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { margin-bottom: 10px; font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card ul { margin-top: 12px; padding-left: 18px; color: var(--muted); font-size: 0.95rem; }
+    .card li { margin-bottom: 6px; }
+    .card.featured { border-color: var(--purple); }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(137, 87, 229, 0.2);
+      color: #d2a8ff;
+      margin-bottom: 10px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    .faq-item h4 { margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      header { flex-direction: column; gap: 12px; }
+      nav a { margin: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Vanilla<span>Play</span> 2.0</div>
+      <nav>
+        <a href="#features">О сервере</a>
+        <a href="#ranks">Привилегии</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="status-badge">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Проверяем онлайн...</span>
+        </div>
+        <h1>VanillaPlay 2.0</h1>
+        <p class="subtitle">
+          Классическое выживание на Paper 26.3 с кастомными механиками, доской объявлений /board и удобным входом через Москвский айпи.
+        </p>
+
+        <div class="ip-box">
+          <span class="ip-text" id="server-ip">vanillaplay.mclan.ru</span>
+          <button class="copy-btn" id="copy-btn" onclick="copyIP()">Скопировать IP</button>
+        </div>
+
+        <div class="socials">
+          <a href="https://discord.gg/XnCqNE6PFz" target="_blank" class="btn-outline">Discord сервер</a>
+          <a href="" target="_blank" class="btn-outline">Telegram (пока нету)</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Особенности сервера</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Кастомные механики</h3>
+            <p>Пересобранное ядро с собственными плагинами, доской объявлений <code>/board</code> и честным аукционом только для онлайн-игроков.</p>
+          </div>
+          <div class="card">
+            <h3>Стабильный пинг</h3>
+            <p>Прямое подключение через московский шлюз без лишних хабов и задержек.</p>
+          </div>
+          <div class="card">
+            <h3>Активная защита</h3>
+            <p>Умная система анти-AFK и сбалансированные права на базе LuckPerms.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ranks">
+        <h2>Привилегии и киты</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Vanilla</h3>
+            <p>Базовый набор для комфортного старта на сервере.</p>
+            <ul>
+              <li>Доступ к киту <code>vanilla</code></li>
+              <li>Участие в онлайн-аукционе</li>
+              <li>Публикация в <code>/board</code></li>
+            </ul>
+          </div>
+          <div class="card featured">
+            <span class="tag">Популярный</span>
+            <h3>Князь</h3>
+            <p>Расширенные возможности для активных игроков.</p>
+            <ul>
+              <li>Особый префикс в табе</li>
+              <li>Доступ к киту <code>князь</code></li>
+              <li>Дополнительные бонусы в игре</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Lord</h3>
+            <p>Максимальный статус и поддержка проекта.</p>
+            <ul>
+              <li>Уникальное оформление ника</li>
+              <li>Доступ к киту <code>lord</code></li>
+              <li>Приоритет в поддержке Discord</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Частые вопросы</h2>
+        <div class="faq-item">
+          <h4>Какая версия игры нужна?</h4>
+          <p>Сервер работает на версии Minecraft 26.3 (Paper).</p>
+        </div>
+        <div class="faq-item">
+          <h4>Как получить донат или задать вопрос?</h4>
+          <p>Напиши в поддержку на нашем Discord-сервере или в Telegram — администрация поможет со всеми вопросами.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      VanillaPlay 2.0 © 2026 • Сделано на GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const SERVER_IP = "vanillaplay.mclan.ru"; // <-- замени на свой IP
+
+    function copyIP() {
+      navigator.clipboard.writeText(SERVER_IP).then(() => {
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Скопировано!";
+        setTimeout(() => { btn.textContent = "Скопировать IP"; }, 2000);
+      });
+    }
+
+    // Проверка онлайна через бесплатный API mcsrvstat.us
+    fetch(`https://api.mcsrvstat.us/3/${vanillaplay.mclan.ru}`)
+      .then(res => res.json())
+      .then(data => {
+        const dot = document.getElementById("status-dot");
+        const text = document.getElementById("status-text");
+        if (data.online) {
+          dot.classList.add("online");
+          text.textContent = `Онлайн: ${data.players.online} / ${data.players.max}`;
+        } else {
+          text.textContent = "Сервер сейчас офлайн";
+        }
+      })
+      .catch(() => {
+        document.getElementById("status-text").textContent = "Статус временно недоступен";
+      });
+  </script>
+</body>
+</html>
