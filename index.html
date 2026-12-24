@@ -192,7 +192,7 @@ body.gold .sign{background:#ffd84a;color:#2b1d00}
   <button class="btn" type="button" data-world="end">Энд</button>
   <button class="btn" type="button" data-world="cherry">Вишнёвая роща</button>
   <button class="btn green" type="button" id="random">Рандом тема</button>
-  <small id="note">Может выпасть легендарная тема, шанс 50%</small>
+  <small id="note">Может выпасть легендарная тема, шанс 1%</small>
 </div>
 <script>
 const IP = "vanillaplay.mclan.ru";
@@ -242,7 +242,7 @@ function setWorld(name) {
 gear.addEventListener("click", () => setOpen(panel.hidden));
 choices.forEach(c => c.addEventListener("click", () => setWorld(c.dataset.world)));
 document.getElementById("random").addEventListener("click", () => {
-  if (Math.random() < 0.01) { // ТЕСТ: 50%, вернуть 0.01
+  if (Math.random() < 0.01) {
     setWorld("gold");
     setOpen(false);
     window.scrollTo({ top: 0 });
@@ -252,16 +252,9 @@ document.getElementById("random").addEventListener("click", () => {
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
-// Промокоды: хэш кода -> скидка в процентах
-function hash(text) {
-  let x = 2166136261;
-  for (const ch of text) x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0;
-  return x;
-}
-const PROMOS = {
-  162718521: 10,
-  729696466: 20
-};
+
+// Проверка промокодов через Cloudflare Workers
+const PROMO_API = "https://promo-check.f48255930-5d9.workers.dev";
 let discount = 0;
 
 function updatePrices() {
@@ -274,13 +267,24 @@ function updatePrices() {
     n.previousElementSibling.classList.toggle("show", price < base);
   });
 }
-document.getElementById("promo").addEventListener("submit", e => {
+
+document.getElementById("promo").addEventListener("submit", async e => {
   e.preventDefault();
   const code = document.getElementById("code").value.trim().toUpperCase();
-  discount = PROMOS[hash(code)] || 0;
-  document.getElementById("promo-msg").textContent = discount
-    ? `Скидка ${discount}% применена. Напиши код ${code} в тикете Discord.`
-    : "Такого промокода нет. Проверь написание.";
+  const msg = document.getElementById("promo-msg");
+  if (!code) return;
+
+  msg.textContent = "Проверяем промокод...";
+  try {
+    const res = await fetch(`${PROMO_API}?code=${encodeURIComponent(code)}`);
+    const data = await res.json();
+    discount = data.discount || 0;
+    msg.textContent = discount
+      ? `Скидка ${discount}% применена. Напиши код ${code} в тикете Discord.`
+      : "Такого промокода нет. Проверь написание.";
+  } catch {
+    msg.textContent = "Ошибка проверки. Попробуй позже.";
+  }
   updatePrices();
 });
 setWorld("");
