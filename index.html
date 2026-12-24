@@ -235,7 +235,7 @@ function setWorld(name) {
   document.getElementById("label").textContent = gold ? "Тайник найден! Напиши в Discord и получи кое-что на сервере" : "IP-адрес сервера";
   document.getElementById("ip").textContent = gold ? atob("ZnVmZWxfcG9kemFib3JuaQ==") : IP;
   btn.textContent = copyText();
-  note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 50%";
+  note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 1%";
   updatePrices();
   choices.forEach(c => c.setAttribute("aria-pressed", c.dataset.world === name));
 }
@@ -259,8 +259,8 @@ function hash(text) {
   return x;
 }
 const PROMOS = {
-  "SUMMER2026": 10,
-  "VANILLA20": 20
+  162718521: 10,
+  729696466: 20
 };
 let discount = 0;
 
