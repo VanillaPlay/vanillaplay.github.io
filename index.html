@@ -232,7 +232,7 @@ function setOpen(open) {
 function setWorld(name) {
   const gold = name === "gold";
   document.body.className = name;
-  document.getElementById("label").textContent = gold ? "Тайник найден! Напиши в Discord и получи кое-что на сервере" : "IP-адрес сервера";
+  document.getElementById("label").textContent = gold ? "Тайник найден! Напиши в Discord и получи кое-что на сервере (получить можно только 1 раз)" : "IP-адрес сервера";
   document.getElementById("ip").textContent = gold ? atob("ZnVmZWxfcG9kemFib3JuaQ==") : IP;
   btn.textContent = copyText();
   note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 1%";
