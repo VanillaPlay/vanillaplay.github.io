@@ -67,27 +67,45 @@ summary{font-weight:700;cursor:pointer}
 details p{margin-top:10px}
 footer{background:#111;color:#ddd;padding:34px 0;text-align:center;font-size:.92rem}
 
-
 body.nether{color-scheme:dark;--sky:#3a0807;--sky2:#8e2410;--ink:#ffe9df;--grass:#b3302b;--grass-d:#7c1d1b;--dirt:#4a1c1c;--stone:#2a1010;--deep:#140707;--panel:#3b1a18;--sun:#ff9d1f}
 body.end{color-scheme:dark;--sky:#07040f;--sky2:#2a1248;--ink:#f1e9ff;--grass:#d9dc9a;--grass-d:#adb070;--dirt:#2d1b45;--stone:#120b1f;--deep:#08050f;--panel:#241737;--sun:#3fe0b0}
 body.cherry{color-scheme:light;--sky:#ffc4dc;--sky2:#fff0f6;--ink:#4a1731;--grass:#e8699b;--grass-d:#c14a7c;--dirt:#7a4a4f;--stone:#fbe1ea;--deep:#4a2236;--panel:#fffafc;--sun:#fff3a8}
 body.duck{color-scheme:light;--sky:#7ec8e3;--sky2:#dff6ff;--ink:#1b2a38;--grass:#2da6c4;--grass-d:#1e7a94;--dirt:#0f4c5c;--stone:#fff7cc;--deep:#164e63;--panel:#fffbe6;--sun:#ffd93d}
+
+body.sculk{color-scheme:dark;--sky:#040d14;--sky2:#0d2c36;--ink:#d2f6ff;--grass:#00b4c6;--grass-d:#006d77;--dirt:#111d24;--stone:#0a1218;--deep:#05090d;--panel:#102029;--sun:#39f3ff}
+body.lush{color-scheme:light;--sky:#528f6b;--sky2:#a9d9b4;--ink:#16291c;--grass:#4e8a3c;--grass-d:#366328;--dirt:#594636;--stone:#d8e6d5;--deep:#1e3023;--panel:#f0f7ed;--sun:#a8ff78}
+body.snow{color-scheme:light;--sky:#cbe7ff;--sky2:#f4faff;--ink:#14283d;--grass:#e8f4ff;--grass-d:#9cc5e8;--dirt:#6c8499;--stone:#e6f0f7;--deep:#1d2e3d;--panel:#ffffff;--sun:#fff6cc}
+body.desert{color-scheme:light;--sky:#ffbe6b;--sky2:#ffe6b8;--ink:#3d240b;--grass:#e0b56c;--grass-d:#b5863d;--dirt:#8f5a32;--stone:#f5e1bd;--deep:#4a2e16;--panel:#fff3dc;--sun:#fff1a8}
+
 body.nether .sign{background:#7a3b2e;color:#fff}
 body.end .sign{background:#d9dc9a;color:#1f1230}
 body.cherry .sign{background:#f3b6c4;color:#3d1224}
 body.duck .sign{background:#ffd93d;color:#2e1d00;box-shadow:inset 0 0 0 4px #ff9f1c}
+body.sculk .sign{background:#0b3a42;color:#aef7ff;box-shadow:inset 0 0 0 4px #00b4c6}
+body.lush .sign{background:#6f523b;color:#fff7e6;box-shadow:inset 0 0 0 4px #94b85e}
+body.snow .sign{background:#8fa8bd;color:#0c1b29;box-shadow:inset 0 0 0 4px #dbeeff}
+body.desert .sign{background:#c96f3b;color:#fff5e6;box-shadow:inset 0 0 0 4px #e89b61}
 body.nether .sign,body.end .sign,body.cherry .sign{box-shadow:inset 0 0 0 4px #ffffff30}
+
 body.nether .green{background:#ff8a3d}
 body.end .green{background:#c79bff}
 body.cherry .green{background:#ff8fbb}
 body.duck .green{background:#ff9f1c;color:#1c1a17}
-body.end .sun,body.cherry .sun,body.duck .sun{border-radius:50%}
+body.sculk .green{background:#00b4c6;color:#041216}
+body.lush .green{background:#6ab04c;color:#10210b}
+body.snow .green{background:#5aa9e6;color:#0a1c2e}
+body.desert .green{background:#e08e36;color:#241200}
+
+body.end .sun,body.cherry .sun,body.duck .sun,body.sculk .sun{border-radius:50%}
 body.nether .sun{box-shadow:0 0 45px 18px #ff6a0099}
+body.sculk .sun{box-shadow:0 0 40px 14px #00e5ff66}
 body.duck .sun{display:flex;align-items:center;justify-content:center;font-size:2.4rem}
 body.duck .sun::after{content:"🦆"}
 body.duck .hero::before{content:"🦆   🦆      🦆   🦆      🦆";position:absolute;left:0;right:0;bottom:14px;font-size:2rem;letter-spacing:14px;opacity:.9;white-space:nowrap;overflow:hidden;pointer-events:none;animation:swim 14s linear infinite}
 body.duck .dirt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ctext x='10' y='44' font-size='28' opacity='0.18'%3E%F0%9F%A6%86%3C/text%3E%3C/svg%3E");background-size:64px 64px}
+body.snow .hero::before{content:"❄   ✦   ❄      ✦   ❄   ✦      ❄";position:absolute;left:0;right:0;top:16px;font-size:1.5rem;color:#fff;opacity:.85;white-space:nowrap;overflow:hidden;pointer-events:none;letter-spacing:18px}
 @keyframes swim{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+
 #gear{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10}
 #panel{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:10;width:min(280px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);color:var(--ink);border:4px solid var(--edge);padding:16px;display:grid;gap:10px}
 #panel[hidden]{display:none}
@@ -200,6 +218,10 @@ body.gold .sign{background:#ffd84a;color:#2b1d00}
   <button class="btn" type="button" data-world="end">Энд</button>
   <button class="btn" type="button" data-world="cherry">Вишнёвая роща</button>
   <button class="btn" type="button" data-world="duck">🦆 KryaKich</button>
+  <button class="btn" type="button" data-world="sculk">Глубинный сланец</button>
+  <button class="btn" type="button" data-world="lush">Пышные пещеры</button>
+  <button class="btn" type="button" data-world="snow">Зимняя тайга</button>
+  <button class="btn" type="button" data-world="desert">Пустыня</button>
   <button class="btn green" type="button" id="random">Рандом тема</button>
   <small id="note">Может выпасть легендарная тема, шанс 1%</small>
 </div>
@@ -228,7 +250,7 @@ fetch(`https://api.mcsrvstat.us/3/${IP}`)
   })
   .catch(() => status.textContent = "Статус временно недоступен");
 
-const worlds = ["", "nether", "end", "cherry", "duck"];
+const worlds = ["", "nether", "end", "cherry", "duck", "sculk", "lush", "snow", "desert"];
 const gear = document.getElementById("gear");
 const panel = document.getElementById("panel");
 const note = document.getElementById("note");
