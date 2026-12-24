@@ -242,4 +242,61 @@ function setWorld(name) {
   const gold = name === "gold";
   document.body.className = name;
   document.getElementById("label").textContent = gold ? "Тайник найден! Напиши в Discord и получи кое-что на сервере (получить можно только 1 раз)" : "IP-адрес сервера";
-  document.getElementById("ip").textContent
+  document.getElementById("ip").textContent = gold ? atob("ZnVmZWxfcG9kemFib3JuaQ==") : IP;
+  btn.textContent = copyText();
+  note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 1%";
+  updatePrices();
+  choices.forEach(c => c.setAttribute("aria-pressed", c.dataset.world === name));
+}
+gear.addEventListener("click", () => setOpen(panel.hidden));
+choices.forEach(c => c.addEventListener("click", () => setWorld(c.dataset.world)));
+document.getElementById("random").addEventListener("click", () => {
+  if (Math.random() < 0.01) {
+    setWorld("gold");
+    setOpen(false);
+    window.scrollTo({ top: 0 });
+  } else {
+    const others = worlds.filter(w => w !== document.body.className);
+    setWorld(others[Math.floor(Math.random() * others.length)]);
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+
+// Проверка промокодов через Cloudflare Workers
+const PROMO_API = "https://promo-check.f48255930-5d9.workers.dev";
+let discount = 0;
+
+function updatePrices() {
+  const gold = document.body.className === "gold";
+  document.querySelectorAll(".now").forEach(n => {
+    const base = Number(n.dataset.base);
+    let price = Math.round(base * (100 - discount) / 100);
+    if (gold) price = Math.min(price, Number(n.dataset.sale)); // скидки не суммируются
+    n.textContent = `${price} ₽`;
+    n.previousElementSibling.classList.toggle("show", price < base);
+  });
+}
+
+document.getElementById("promo").addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = document.getElementById("code").value.trim().toUpperCase();
+  const msg = document.getElementById("promo-msg");
+  if (!code) return;
+
+  msg.textContent = "Проверяем промокод...";
+  try {
+    const res = await fetch(`${PROMO_API}?code=${encodeURIComponent(code)}`);
+    const data = await res.json();
+    discount = data.discount || 0;
+    msg.textContent = discount
+      ? `Скидка ${discount}% применена. Напиши код ${code} в тикете Discord.`
+      : "Такого промокода нет. Проверь написание.";
+  } catch {
+    msg.textContent = "Ошибка проверки. Попробуй позже.";
+  }
+  updatePrices();
+});
+setWorld("");
+</script>
+</body>
+</html>
