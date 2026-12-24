@@ -1,609 +1,181 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VanillaPlay 2.0 — Minecraft SMP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #090d16;
-      --card: rgba(20, 27, 45, 0.72);
-      --card-hover: rgba(28, 38, 62, 0.85);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f6fc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-glow: rgba(34, 197, 94, 0.35);
-      --accent-hover: #16a34a;
-      --purple: #a855f7;
-      --purple-glow: rgba(168, 85, 247, 0.28);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VanillaPlay 2.0 — Minecraft SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#8fd0ff;--sky2:#d9f1ff;--ink:#10233a;--grass:#4f9d3a;--grass-d:#3b7a2b;--dirt:#79553a;--stone:#d9dcd6;--deep:#2b2f33;--panel:#f7f5ee;--sun:#ffd84a;--edge:#1c1a17}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--sky:#0d1736;--sky2:#243a6b;--ink:#eef4ff;--stone:#3b403d;--deep:#181b1e;--panel:#232724;--sun:#e8ecf5;--edge:#000}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:17px/1.6 'Golos Text',sans-serif;background:var(--stone);color:var(--ink)}
+h1,h2,h3,.px{font-family:'Pixelify Sans',monospace;line-height:1.15}
+h2{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:32px}
+h3{font-size:1.5rem;margin-bottom:8px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:4px solid var(--edge)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.logo{font-size:1.4rem;font-weight:700;text-decoration:none}
+nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{text-decoration:underline}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 20% 10%, rgba(34, 197, 94, 0.14), transparent 35%),
-        radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.14), transparent 35%),
-        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.10), transparent 40%);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+.btn{display:inline-block;font:700 1.1rem 'Pixelify Sans',monospace;padding:12px 22px;border:3px solid var(--edge);background:#c6c6c6;color:#1c1a17;box-shadow:inset 3px 3px #fff8,inset -3px -4px #0005;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{box-shadow:inset -3px -3px #fff6,inset 3px 4px #0005}
+.green{background:#5cb244}
 
-    /* Тонкая сетка на фоне */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 42px 42px;
-      pointer-events: none;
-      z-index: -1;
-    }
+.hero{background:linear-gradient(var(--sky),var(--sky2));text-align:center;padding:56px 0 90px;position:relative;overflow:hidden}
+.sun{position:absolute;width:72px;height:72px;background:var(--sun);right:8%;top:40px;box-shadow:0 0 0 10px #fff3}
+.hero .wrap{position:relative}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:12px;height:12px;background:#888;border:2px solid var(--edge)}
+.dot.online{background:#5dff4d}
+h1{font-size:clamp(3rem,11vw,6.5rem);margin:12px 0;text-shadow:5px 5px #0003}
+.sub{max-width:600px;margin:0 auto 34px}
+.sign{display:inline-block;background:#b8894f;color:#22150a;border:4px solid var(--edge);padding:18px 24px;box-shadow:inset 0 0 0 4px #d6a969;max-width:100%}
+.ip{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:700;margin-bottom:12px;overflow-wrap:anywhere;user-select:all}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+.grass{height:34px;background:var(--grass);border-bottom:10px solid var(--grass-d)}
+.dirt{background:var(--dirt) repeating-conic-gradient(#0000001c 0 25%,transparent 0 50%) 0 0/32px 32px;color:#fff;padding:28px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats b{display:block;font-size:2rem}
 
-    /* Навбар */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.72);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0;
-    }
-    .logo {
-      font-weight: 800;
-      font-size: 1.3rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: -0.3px;
-    }
-    .logo-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #06210f;
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-    .logo span { color: var(--accent); }
-    nav { display: flex; gap: 22px; align-items: center; }
-    nav a {
-      color: var(--muted);
-      font-size: 0.93rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--text); }
-    .nav-btn {
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ade80 !important;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-weight: 600 !important;
-    }
-    .nav-btn:hover { background: rgba(34, 197, 94, 0.24); }
+section.layer{padding:72px 0}
+.deep{background:var(--deep);color:#eef1ee}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.slot{background:var(--panel);color:var(--ink);border:4px solid var(--edge);box-shadow:inset 4px 4px #ffffff30,inset -4px -4px #0003;padding:24px}
+.num{font-size:2.6rem;color:var(--grass)}
+code{font-family:monospace;background:#8883;padding:1px 6px}
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 90px 0 70px;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 26px;
-      backdrop-filter: blur(8px);
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #64748b;
-    }
-    .dot.online {
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
+.rank{display:flex;flex-direction:column;border-top:14px solid #9aa0a6}
+.rank.iron{border-top-color:#e0a82e}
+.rank.top{border-top-color:#37d6d0;outline:4px solid #37d6d0}
+.price{font-size:2.6rem;font-weight:700}
+.rank ul{list-style:none;margin:10px 0 24px;flex:1}
+.rank li{padding:5px 0 5px 22px;position:relative}
+.rank li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:9px;background:var(--grass)}
 
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 4.1rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      margin-bottom: 18px;
-      background: linear-gradient(135deg, #ffffff 30%, #86efac 70%, #c084fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.15rem;
-      max-width: 620px;
-      margin: 0 auto 36px;
-    }
+details{background:var(--panel);border:3px solid var(--edge);margin-bottom:12px;padding:16px 20px;max-width:780px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:10px}
+footer{background:#111;color:#ddd;padding:34px 0;text-align:center;font-size:.92rem}
 
-    /* IP Box */
-    .ip-card {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 6px 6px 6px 20px;
-      gap: 16px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .ip-meta { text-align: left; }
-    .ip-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
-    .ip-address { font-size: 1.15rem; font-weight: 800; color: #fff; }
-    .copy-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #052e16;
-      border: none;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-    .copy-btn:hover { transform: translateY(-1px); box-shadow: 0 0 28px var(--accent-glow); }
-
-    .hero-links {
-      margin-top: 26px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn-secondary {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-    .btn-secondary:hover {
-      background: var(--card-hover);
-      border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
-    }
-
-    /* Мини-статы */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-top: 56px;
-    }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-    }
-    .stat-value { font-size: 1.5rem; font-weight: 800; color: #fff; }
-    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-
-    /* Секции */
-    section { padding: 64px 0; }
-    .section-head { text-align: center; margin-bottom: 36px; }
-    .section-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #4ade80;
-      margin-bottom: 8px;
-    }
-    h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.18);
-      background: var(--card-hover);
-    }
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.25);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 16px;
-    }
-    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-
-    /* Карточки шагов */
-    .step-num {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #4ade80;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
-
-    /* Привилегии */
-    .rank-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .rank-card.featured {
-      border-color: var(--purple);
-      box-shadow: 0 0 32px var(--purple-glow);
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.10), rgba(20, 27, 45, 0.82));
-    }
-    .rank-badge {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      background: linear-gradient(135deg, #a855f7, #7e22ce);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .rank-price {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin: 10px 0 14px;
-      color: #fff;
-    }
-    .rank-list {
-      list-style: none;
-      margin-bottom: 22px;
-      flex-grow: 1;
-    }
-    .rank-list li {
-      color: var(--muted);
-      font-size: 0.93rem;
-      padding: 6px 0;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .rank-list li::before {
-      content: "✓";
-      color: var(--accent);
-      font-weight: 800;
-    }
-    .rank-btn {
-      display: block;
-      text-align: center;
-      padding: 11px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.93rem;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      transition: 0.2s;
-    }
-    .rank-btn:hover { background: rgba(255, 255, 255, 0.12); }
-    .rank-card.featured .rank-btn {
-      background: linear-gradient(135deg, #a855f7, #7e22ce);
-      border: none;
-      color: #fff;
-    }
-
-    /* FAQ */
-    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    details {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      transition: border-color 0.2s;
-    }
-    details[open] { border-color: rgba(34, 197, 94, 0.4); }
-    summary {
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 1.25rem; color: var(--accent); font-weight: 700; }
-    details[open] summary::after { content: "−"; }
-    details p { color: var(--muted); font-size: 0.94rem; margin-top: 12px; }
-
-    code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.9em;
-      color: #86efac;
-    }
-
-    footer {
-      text-align: center;
-      padding: 36px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .hero { padding: 60px 0 40px; }
-      .ip-card { padding: 12px; width: 100%; }
-      .ip-meta { text-align: center; width: 100%; }
-      .copy-btn { width: 100%; }
-    }
-  </style>
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.sun{width:40px;height:40px;top:16px}nav{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<header><div class="wrap">
+  <a href="#" class="logo px">VanillaPlay 2.0</a>
+  <nav>
+    <a href="#features">Особенности</a>
+    <a href="#start">Как зайти</a>
+    <a href="#ranks">Привилегии</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Discord</a>
+  </nav>
+</div></header>
 
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="logo">
-        <div class="logo-badge">VP</div>
-        Vanilla<span>Play</span> 2.0
-      </a>
-      <nav class="nav-links">
-        <a href="#features">Особенности</a>
-        <a href="#start">Как зайти</a>
-        <a href="#ranks">Привилегии</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://discord.gg/XnCqNE6PFz" target="_blank" class="nav-btn">Discord</a>
-      </nav>
+<main>
+<div class="hero"><div class="sun"></div><div class="wrap">
+  <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status">Проверяем онлайн...</span></div>
+  <h1>VanillaPlay 2.0</h1>
+  <p class="sub">Перезапуск легендарного SMP на <strong>Paper 26.3</strong>. Собственные плагины, живой аукцион, доска объявлений <code>/board</code> и стабильный вход через московский шлюз.</p>
+  <div class="sign">
+    <div>IP-адрес сервера</div>
+    <div class="ip px">vanillaplay.mclan.ru</div>
+    <div class="row">
+      <button class="btn green" id="copy">Скопировать IP</button>
+      <a class="btn" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Discord сервер</a>
     </div>
-  </header>
+  </div>
+</div></div>
 
-  <main class="container">
-    <section class="hero">
-      <div class="status-pill">
-        <span class="dot" id="status-dot"></span>
-        <span id="status-text">Проверяем онлайн...</span>
-      </div>
+<div class="grass"></div>
+<div class="dirt"><div class="wrap stats">
+  <div><b class="px">26.3</b>Версия Paper</div>
+  <div><b class="px">MSK</b>Айпи подключения</div>
+  <div><b class="px">SMP</b>Классическое выживание</div>
+  <div><b class="px">24/7</b>Стабильная работа</div>
+</div></div>
 
-      <h1>VanillaPlay 2.0</h1>
-      <p class="subtitle">
-        Перезапуск легендарного SMP на <strong>Paper 26.3</strong>. Собственные плагины, живой аукцион, доска объявлений <code>/board</code> и стабильный вход через московский шлюз.
-      </p>
+<section class="layer" id="features"><div class="wrap">
+  <h2>Особенности сервера</h2>
+  <div class="cols">
+    <div class="slot"><h3>Собственные плагины</h3><p>Никакого мусора — доска объявлений <code>/board</code>, честный аукцион только для онлайн-игроков и продуманные киты.</p></div>
+    <div class="slot"><h3>Низкий пинг</h3><p>Выделенный айпи в Москве обеспечивает быстрое подключение и комфортную игру без лишних хабов.</p></div>
+    <div class="slot"><h3>Анти-AFK и баланс</h3><p>Активная система прав на LuckPerms и умный кик за простой, чтобы на сервере всегда была живая экономика.</p></div>
+  </div>
+</div></section>
 
-      <div class="ip-card">
-        <div class="ip-meta">
-          <div class="ip-label">IP-адрес сервера</div>
-          <div class="ip-address" id="server-ip">vanillaplay.mclan.ru</div>
-        </div>
-        <button class="copy-btn" id="copy-btn" onclick="copyIP()">Скопировать IP</button>
-      </div>
+<section class="layer deep" id="start"><div class="wrap">
+  <h2>Как начать играть</h2>
+  <div class="cols">
+    <div><div class="num px">1</div><h3>Запусти Minecraft 26.3</h3><p>Открой лаунчер и выбери версию 26.3 (подходит любой клиент на базе Java Edition).</p></div>
+    <div><div class="num px">2</div><h3>Добавь наш IP</h3><p>Скопируй адрес сверху, зайди в «Сетевая игра» → «Добавить сервер» и вставь IP.</p></div>
+    <div><div class="num px">3</div><h3>Врывайся в игру</h3><p>Заходи на сервер, пиши <code>/board</code>, чтобы глянуть актуальные объявления, и начинай выживание.</p></div>
+  </div>
+</div></section>
 
-      <div class="hero-links">
-        <a href="https://discord.gg/XnCqNE6PFz" target="_blank" class="btn-secondary">Discord сервер</a>
-      </div>
+<section class="layer" id="ranks"><div class="wrap">
+  <h2>Привилегии и киты</h2>
+  <div class="cols">
+    <div class="slot rank"><h3>Лорд</h3><div class="price px">45 ₽</div>
+      <ul><li>Доступ к киту <code>lord</code></li><li>Участие в онлайн-аукционе</li><li>Публикация в <code>/board</code></li></ul>
+      <a class="btn" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Подробнее в Discord</a></div>
+    <div class="slot rank iron"><h3>Князь</h3><div class="price px">75 ₽</div>
+      <ul><li>Особый префикс в табе</li><li>Доступ к киту <code>князь</code></li><li>Все возможности Лорда</li><li>Поддержка развития сервера</li></ul>
+      <a class="btn" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Оформить в Discord</a></div>
+    <div class="slot rank top"><h3>Vanilla — выгодно</h3><div class="price px">100 ₽</div>
+      <ul><li>Уникальное оформление ника</li><li>Доступ к киту <code>vanilla</code></li><li>Все бонусы Князя и Лорда</li><li>Приоритет в поддержке</li></ul>
+      <a class="btn green" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Оформить в Discord</a></div>
+  </div>
+</div></section>
 
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="stat-value">26.3</div>
-          <div class="stat-label">Версия Paper</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value">MSK</div>
-          <div class="stat-label">Айпи подключения</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value">SMP</div>
-          <div class="stat-label">Классическое выживание</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value">24/7</div>
-          <div class="stat-label">Стабильная работа</div>
-        </div>
-      </div>
-    </section>
+<section class="layer deep" id="faq"><div class="wrap" style="color:var(--ink)">
+  <h2 style="color:#eef1ee">Частые вопросы</h2>
+  <details><summary>Какая версия игры нужна для входа?</summary><p>Сервер работает на ядре Paper версии 26.3. Используй актуальный клиент Java Edition.</p></details>
+  <details><summary>Как купить привилегию или задать вопрос?</summary><p>Напиши в тикет или поддержку на нашем Discord-сервере — администрация быстро всё оформит и подскажет.</p></details>
+  <details><summary>Как работает аукцион и доска объявлений?</summary><p>Объявления можно оставлять и смотреть через команду <code>/board</code>, а аукцион доступен только игрокам, которые находятся онлайн.</p></details>
+</div></section>
+</main>
 
-    <section id="features">
-      <div class="section-head">
-        <div class="section-tag">Почему мы</div>
-        <h2>Особенности сервера</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="icon-box">⚡</div>
-          <h3>Собственные плагины</h3>
-          <p>Никакого мусора — доска объявлений <code>/board</code>, честный аукцион только для онлайн-игроков и продуманные киты.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">🛡️</div>
-          <h3>Низкий пинг</h3>
-          <p>Выделенный айпи в Москве обеспечивает быстрое подключение и комфортную игру без лишних хабов.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">⚖️</div>
-          <h3>Анти-AFK и баланс</h3>
-          <p>Активная система прав на LuckPerms и умный кик за простой, чтобы на сервере всегда была живая экономика.</p>
-        </div>
-      </div>
-    </section>
+<footer><div class="wrap">
+  VanillaPlay 2.0 © 2026. Все права защищены.<br>
+  <a href="https://telegra.ph/Polzovatelskoe-soglashenie-VanillaPlay-12-22" target="_blank" rel="noopener">Пользовательское соглашение</a><br>
+  Актуальные владельцы: xD_Kryakich и Amirtopb112
+</div></footer>
 
-    <section id="start">
-      <div class="section-head">
-        <div class="section-tag">Быстрый старт</div>
-        <h2>Как начать играть</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="step-num">ШАГ 01</div>
-          <h3>Запусти Minecraft 26.3</h3>
-          <p>Открой лаунчер и выбери версию 26.3 (подходит любой клиент на базе Java Edition).</p>
-        </div>
-        <div class="card">
-          <div class="step-num">ШАГ 02</div>
-          <h3>Добавь наш IP</h3>
-          <p>Скопируй адрес сверху, зайди в «Сетевая игра» → «Добавить сервер» и вставь IP.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">ШАГ 03</div>
-          <h3>Врывайся в игру</h3>
-          <p>Заходи на сервер, пиши <code>/board</code>, чтобы глянуть актуальные объявления, и начинай выживание.</p>
-        </div>
-      </div>
-    </section>
+<script>
+const IP = "vanillaplay.mclan.ru";
+const btn = document.getElementById("copy");
+btn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(IP);
+    btn.textContent = "Скопировано! ✓";
+  } catch {
+    btn.textContent = "Выдели и скопируй IP";
+  }
+  setTimeout(() => btn.textContent = "Скопировать IP", 2000);
+});
 
-<section id="ranks">
-      <div class="section-head">
-        <div class="section-tag">Поддержка проекта</div>
-        <h2>Привилегии и киты</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card rank-card">
-          <h3>Лорд</h3>
-          <div class="rank-price">45 ₽</div>
-          <ul class="rank-list">
-            <li>Доступ к киту <code>lord</code></li>
-            <li>Участие в онлайн-аукционе</li>
-            <li>Публикация в <code>/board</code></li>
-          </ul>
-          <a href="https://discord.gg/XnCqNE6PFz" target="_blank" class="rank-btn">Подробнее в Discord</a>
-        </div>
-
-        <div class="card rank-card">
-          <h3>Князь</h3>
-          <div class="rank-price">75 ₽</div>
-          <ul class="rank-list">
-            <li>Особый префикс в табе</li>
-            <li>Доступ к киту <code>князь</code></li>
-            <li>Все возможности Лорда</li>
-            <li>Поддержка развития сервера</li>
-          </ul>
-          <a href="https://discord.gg/XnCqNE6PFz" target="_blank" class="rank-btn">Оформить в Discord</a>
-        </div>
-
-        <div class="card rank-card featured">
-          <div class="rank-badge">Выгодно</div>
-          <h3>Vanilla</h3>
-          <div class="rank-price">100 ₽</div>
-          <ul class="rank-list">
-            <li>Уникальное оформление ника</li>
-            <li>Доступ к киту <code>vanilla</code></li>
-            <li>Все бонусы Князя и Лорда</li>
-            <li>Приоритет в поддержке</li>
-          </ul>
-          <a href="https://discord.gg/XnCqNE6PFz" target="_blank" class="rank-btn">Оформить в Discord</a>
-        </div>
-      </div>
-    </section>
-    
-    <section id="faq">
-      <div class="section-head">
-        <div class="section-tag">Помощь</div>
-        <h2>Частые вопросы</h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary>Какая версия игры нужна для входа?</summary>
-          <p>Сервер работает на ядре Paper версии 26.3. Используй актуальный клиент Java Edition.</p>
-        </details>
-        <details>
-          <summary>Как купить привилегию или задать вопрос?</summary>
-          <p>Напиши в тикет или поддержку на нашем Discord-сервере — администрация быстро всё оформит и подскажет.</p>
-        </details>
-        <details>
-          <summary>Как работает аукцион и доска объявлений?</summary>
-          <p>Объявления можно оставлять и смотреть через команду <code>/board</code>, а аукцион доступен только игрокам, которые находятся онлайн.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    VanillaPlay 2.0 © 2026 • Все права защищены • <a href="https://telegra.ph/Polzovatelskoe-soglashenie-VanillaPlay-12-22" target="_blank" style="color: #3b82f6;">Пользовательское соглашение</a> • Актуальные владельцы xD_Kryakich и Amirtopb112
-  </footer>
-
-  <script>
-    const SERVER_IP = "vanillaplay.mclan.ru";
-
-    function copyIP() {
-      navigator.clipboard.writeText(SERVER_IP).then(() => {
-        const btn = document.getElementById("copy-btn");
-        btn.textContent = "Скопировано! ✓";
-        setTimeout(() => { btn.textContent = "Скопировать IP"; }, 2000);
-      });
-    }
-
-    fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`)
-      .then(res => res.json())
-      .then(data => {
-        const dot = document.getElementById("status-dot");
-        const text = document.getElementById("status-text");
-        if (data.online) {
-          dot.classList.add("online");
-          text.textContent = `Онлайн: ${data.players.online} / ${data.players.max}`;
-        } else {
-          text.textContent = "Сервер сейчас офлайн";
-        }
-      })
-      .catch(() => {
-        document.getElementById("status-text").textContent = "Статус временно недоступен";
-      });
-  </script>
+const status = document.getElementById("status");
+fetch(`https://api.mcsrvstat.us/3/${IP}`)
+  .then(r => r.json())
+  .then(d => {
+    if (d.online) {
+      document.getElementById("dot").classList.add("online");
+      status.textContent = `Онлайн: ${d.players.online} / ${d.players.max}`;
+    } else status.textContent = "Сервер сейчас офлайн";
+  })
+  .catch(() => status.textContent = "Статус временно недоступен");
+</script>
 </body>
 </html>
