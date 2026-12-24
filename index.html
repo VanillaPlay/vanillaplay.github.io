@@ -86,6 +86,9 @@ body.nether .sun{box-shadow:0 0 45px 18px #ff6a0099}
 #panel small{text-align:center}
 #panel [aria-pressed="true"]{outline:4px solid var(--grass)}
 footer{padding-bottom:100px!important}
+#code{font:inherit;padding:10px 14px;border:3px solid var(--edge);background:var(--panel);color:var(--ink);max-width:100%}
+.old{display:none;font-size:.6em;opacity:.55}
+.old.show{display:inline}
 body.gold{color-scheme:light;--sky:#ffcf3f;--sky2:#fff3c4;--ink:#3a2700;--grass:#e0a100;--grass-d:#a87800;--dirt:#6b4e0c;--stone:#fbe9a6;--deep:#3b2b05;--panel:#fffbea;--sun:#fff}
 body.gold .sign{background:#ffd84a;color:#2b1d00}
 @media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.sun{width:40px;height:40px;top:16px}nav{width:100%}}
@@ -147,14 +150,21 @@ body.gold .sign{background:#ffd84a;color:#2b1d00}
 
 <section class="layer" id="ranks"><div class="wrap">
   <h2>Привилегии и киты</h2>
+  <form id="promo" style="margin-bottom:28px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="code" aria-label="Промокод" placeholder="Промокод" autocomplete="off" maxlength="32">
+      <button class="btn green" type="submit">Применить</button>
+    </div>
+    <p id="promo-msg" aria-live="polite"></p>
+  </form>
   <div class="cols">
-    <div class="slot rank"><h3>Лорд</h3><div class="price px">45 ₽</div>
+    <div class="slot rank"><h3>Лорд</h3><div class="price px"><s class="old">45 ₽</s> <span class="now" data-base="45" data-sale="30">45 ₽</span></div>
       <ul><li>Доступ к киту <code>lord</code></li><li>Участие в онлайн-аукционе</li><li>Публикация в <code>/board</code></li></ul>
       <a class="btn" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Подробнее в Discord</a></div>
-    <div class="slot rank iron"><h3>Князь</h3><div class="price px">75 ₽</div>
+    <div class="slot rank iron"><h3>Князь</h3><div class="price px"><s class="old">75 ₽</s> <span class="now" data-base="75" data-sale="55">75 ₽</span></div>
       <ul><li>Особый префикс в табе</li><li>Доступ к киту <code>князь</code></li><li>Все возможности Лорда</li><li>Поддержка развития сервера</li></ul>
       <a class="btn" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Оформить в Discord</a></div>
-    <div class="slot rank top"><h3>Vanilla — выгодно</h3><div class="price px">100 ₽</div>
+    <div class="slot rank top"><h3>Vanilla — выгодно</h3><div class="price px"><s class="old">100 ₽</s> <span class="now" data-base="100" data-sale="80">100 ₽</span></div>
       <ul><li>Уникальное оформление ника</li><li>Доступ к киту <code>vanilla</code></li><li>Все бонусы Князя и Лорда</li><li>Приоритет в поддержке</li></ul>
       <a class="btn green" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Оформить в Discord</a></div>
   </div>
@@ -182,7 +192,7 @@ body.gold .sign{background:#ffd84a;color:#2b1d00}
   <button class="btn" type="button" data-world="end">Энд</button>
   <button class="btn" type="button" data-world="cherry">Вишнёвая роща</button>
   <button class="btn green" type="button" id="random">Рандом тема</button>
-  <small id="note">Может выпасть легендарная тема, шанс 1%</small>
+  <small id="note">Может выпасть легендарная тема, шанс 50%</small>
 </div>
 <script>
 const IP = "vanillaplay.mclan.ru";
@@ -225,13 +235,14 @@ function setWorld(name) {
   document.getElementById("label").textContent = gold ? "Тайник найден! Напиши в Discord и получи кое-что на сервере" : "IP-адрес сервера";
   document.getElementById("ip").textContent = gold ? atob("ZnVmZWxfcG9kemFib3JuaQ==") : IP;
   btn.textContent = copyText();
-  note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 1%";
+  note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 50%";
+  updatePrices();
   choices.forEach(c => c.setAttribute("aria-pressed", c.dataset.world === name));
 }
 gear.addEventListener("click", () => setOpen(panel.hidden));
 choices.forEach(c => c.addEventListener("click", () => setWorld(c.dataset.world)));
 document.getElementById("random").addEventListener("click", () => {
-  if (Math.random() < 0.01) { // 1%
+  if (Math.random() < 0.01) { // ТЕСТ: 50%, вернуть 0.01
     setWorld("gold");
     setOpen(false);
     window.scrollTo({ top: 0 });
@@ -241,6 +252,37 @@ document.getElementById("random").addEventListener("click", () => {
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+// Промокоды: хэш кода -> скидка в процентах
+function hash(text) {
+  let x = 2166136261;
+  for (const ch of text) x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return x;
+}
+const PROMOS = {
+  162718521: 10,
+  729696466: 20
+};
+let discount = 0;
+
+function updatePrices() {
+  const gold = document.body.className === "gold";
+  document.querySelectorAll(".now").forEach(n => {
+    const base = Number(n.dataset.base);
+    let price = Math.round(base * (100 - discount) / 100);
+    if (gold) price = Math.min(price, Number(n.dataset.sale)); // скидки не суммируются
+    n.textContent = `${price} ₽`;
+    n.previousElementSibling.classList.toggle("show", price < base);
+  });
+}
+document.getElementById("promo").addEventListener("submit", e => {
+  e.preventDefault();
+  const code = document.getElementById("code").value.trim().toUpperCase();
+  discount = PROMOS[hash(code)] || 0;
+  document.getElementById("promo-msg").textContent = discount
+    ? `Скидка ${discount}% применена. Напиши код ${code} в тикете Discord.`
+    : "Такого промокода нет. Проверь написание.";
+  updatePrices();
+});
 setWorld("");
 </script>
 </body>
