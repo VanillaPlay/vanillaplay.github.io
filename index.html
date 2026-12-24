@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VanillaPlay 2.0 — Minecraft SMP</title>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sky:#8fd0ff;--sky2:#d9f1ff;--ink:#10233a;--grass:#4f9d3a;--grass-d:#3b7a2b;--dirt:#79553a;--stone:#d9dcd6;--deep:#2b2f33;--panel:#f7f5ee;--sun:#ffd84a;--edge:#1c1a17}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--sky:#0d1736;--sky2:#243a6b;--ink:#eef4ff;--stone:#3b403d;--deep:#181b1e;--panel:#232724;--sun:#e8ecf5;--edge:#000}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font:17px/1.6 'Golos Text',sans-serif;background:var(--stone);color:var(--ink)}
-h1,h2,h3,.px{font-family:'Pixelify Sans',monospace;line-height:1.15}
+body{font:17px/1.6 'Rubik',sans-serif;background:var(--stone);color:var(--ink)}
+h1,h2,h3,.px{font-family:'Rubik',sans-serif;font-weight:800;line-height:1.15;font-variant-numeric:lining-nums}
 h2{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:32px}
 h3{font-size:1.5rem;margin-bottom:8px}
 a{color:inherit}
@@ -20,12 +20,12 @@ a{color:inherit}
 
 header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:4px solid var(--edge)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
-.logo{font-size:1.4rem;font-weight:700;text-decoration:none}
+.logo{font-size:1.3rem;font-weight:800;text-decoration:none}
 nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;align-items:center}
 nav a{text-decoration:none;font-weight:600;font-size:.95rem}
 nav a:hover{text-decoration:underline}
 
-.btn{display:inline-block;font:700 1.1rem 'Pixelify Sans',monospace;padding:12px 22px;border:3px solid var(--edge);background:#c6c6c6;color:#1c1a17;box-shadow:inset 3px 3px #fff8,inset -3px -4px #0005;cursor:pointer;text-decoration:none;text-align:center}
+.btn{display:inline-block;font:600 1rem 'Rubik',sans-serif;padding:12px 22px;border:3px solid var(--edge);background:#c6c6c6;color:#1c1a17;box-shadow:inset 3px 3px #fff8,inset -3px -4px #0005;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{box-shadow:inset -3px -3px #fff6,inset 3px 4px #0005}
 .green{background:#5cb244}
@@ -36,10 +36,10 @@ nav a:hover{text-decoration:underline}
 .status{display:inline-flex;align-items:center;gap:10px;font-weight:600}
 .dot{width:12px;height:12px;background:#888;border:2px solid var(--edge)}
 .dot.online{background:#5dff4d}
-h1{font-size:clamp(3rem,11vw,6.5rem);margin:12px 0;text-shadow:5px 5px #0003}
+h1{font-size:clamp(2.4rem,9vw,5.2rem);margin:12px 0;text-shadow:5px 5px #0003}
 .sub{max-width:600px;margin:0 auto 34px}
 .sign{display:inline-block;background:#b8894f;color:#22150a;border:4px solid var(--edge);padding:18px 24px;box-shadow:inset 0 0 0 4px #d6a969;max-width:100%}
-.ip{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:700;margin-bottom:12px;overflow-wrap:anywhere;user-select:all}
+.ip{font-size:clamp(1.25rem,4.5vw,2rem);font-weight:800;margin-bottom:12px;overflow-wrap:anywhere;user-select:all}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 .grass{height:34px;background:var(--grass);border-bottom:10px solid var(--grass-d)}
@@ -57,7 +57,7 @@ code{font-family:monospace;background:#8883;padding:1px 6px}
 .rank{display:flex;flex-direction:column;border-top:14px solid #9aa0a6}
 .rank.iron{border-top-color:#e0a82e}
 .rank.top{border-top-color:#37d6d0;outline:4px solid #37d6d0}
-.price{font-size:2.6rem;font-weight:700}
+.price{font-size:2.3rem;font-weight:800}
 .rank ul{list-style:none;margin:10px 0 24px;flex:1}
 .rank li{padding:5px 0 5px 22px;position:relative}
 .rank li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:9px;background:var(--grass)}
@@ -67,6 +67,27 @@ summary{font-weight:700;cursor:pointer}
 details p{margin-top:10px}
 footer{background:#111;color:#ddd;padding:34px 0;text-align:center;font-size:.92rem}
 
+
+body.nether{color-scheme:dark;--sky:#3a0807;--sky2:#8e2410;--ink:#ffe9df;--grass:#b3302b;--grass-d:#7c1d1b;--dirt:#4a1c1c;--stone:#2a1010;--deep:#140707;--panel:#3b1a18;--sun:#ff9d1f}
+body.end{color-scheme:dark;--sky:#07040f;--sky2:#2a1248;--ink:#f1e9ff;--grass:#d9dc9a;--grass-d:#adb070;--dirt:#2d1b45;--stone:#120b1f;--deep:#08050f;--panel:#241737;--sun:#3fe0b0}
+body.cherry{color-scheme:light;--sky:#ffc4dc;--sky2:#fff0f6;--ink:#4a1731;--grass:#e8699b;--grass-d:#c14a7c;--dirt:#7a4a4f;--stone:#fbe1ea;--deep:#4a2236;--panel:#fffafc;--sun:#fff3a8}
+body.nether .sign{background:#7a3b2e;color:#fff}
+body.end .sign{background:#d9dc9a;color:#1f1230}
+body.cherry .sign{background:#f3b6c4;color:#3d1224}
+body.nether .sign,body.end .sign,body.cherry .sign{box-shadow:inset 0 0 0 4px #ffffff30}
+body.nether .green{background:#ff8a3d}
+body.end .green{background:#c79bff}
+body.cherry .green{background:#ff8fbb}
+body.end .sun,body.cherry .sun{border-radius:50%}
+body.nether .sun{box-shadow:0 0 45px 18px #ff6a0099}
+#gear{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10}
+#panel{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:10;width:min(280px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);color:var(--ink);border:4px solid var(--edge);padding:16px;display:grid;gap:10px}
+#panel[hidden]{display:none}
+#panel small{text-align:center}
+#panel [aria-pressed="true"]{outline:4px solid var(--grass)}
+footer{padding-bottom:100px!important}
+body.gold{color-scheme:light;--sky:#ffcf3f;--sky2:#fff3c4;--ink:#3a2700;--grass:#e0a100;--grass-d:#a87800;--dirt:#6b4e0c;--stone:#fbe9a6;--deep:#3b2b05;--panel:#fffbea;--sun:#fff}
+body.gold .sign{background:#ffd84a;color:#2b1d00}
 @media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.sun{width:40px;height:40px;top:16px}nav{width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -89,8 +110,8 @@ footer{background:#111;color:#ddd;padding:34px 0;text-align:center;font-size:.92
   <h1>VanillaPlay 2.0</h1>
   <p class="sub">Перезапуск легендарного SMP на <strong>Paper 26.3</strong>. Собственные плагины, живой аукцион, доска объявлений <code>/board</code> и стабильный вход через московский шлюз.</p>
   <div class="sign">
-    <div>IP-адрес сервера</div>
-    <div class="ip px">vanillaplay.mclan.ru</div>
+    <div id="label">IP-адрес сервера</div>
+    <div class="ip px" id="ip">vanillaplay.mclan.ru</div>
     <div class="row">
       <button class="btn green" id="copy">Скопировать IP</button>
       <a class="btn" href="https://discord.gg/XnCqNE6PFz" target="_blank" rel="noopener">Discord сервер</a>
@@ -153,17 +174,28 @@ footer{background:#111;color:#ddd;padding:34px 0;text-align:center;font-size:.92
   Актуальные владельцы: xD_Kryakich и Amirtopb112
 </div></footer>
 
+<button class="btn" id="gear" type="button" aria-expanded="false" aria-controls="panel">⚙ Настройки</button>
+<div id="panel" hidden>
+  <b>Тема сайта</b>
+  <button class="btn" type="button" data-world="">Обычный мир</button>
+  <button class="btn" type="button" data-world="nether">Незер</button>
+  <button class="btn" type="button" data-world="end">Энд</button>
+  <button class="btn" type="button" data-world="cherry">Вишнёвая роща</button>
+  <button class="btn green" type="button" id="random">Рандом тема</button>
+  <small id="note">Может выпасть легендарная тема, шанс 1%</small>
+</div>
 <script>
 const IP = "vanillaplay.mclan.ru";
 const btn = document.getElementById("copy");
+const copyText = () => document.body.className === "gold" ? "Скопировать ник" : "Скопировать IP";
 btn.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(IP);
+    await navigator.clipboard.writeText(document.getElementById("ip").textContent);
     btn.textContent = "Скопировано! ✓";
   } catch {
-    btn.textContent = "Выдели и скопируй IP";
+    btn.textContent = "Выдели и скопируй вручную";
   }
-  setTimeout(() => btn.textContent = "Скопировать IP", 2000);
+  setTimeout(() => btn.textContent = copyText(), 2000);
 });
 
 const status = document.getElementById("status");
@@ -176,6 +208,40 @@ fetch(`https://api.mcsrvstat.us/3/${IP}`)
     } else status.textContent = "Сервер сейчас офлайн";
   })
   .catch(() => status.textContent = "Статус временно недоступен");
+
+const worlds = ["", "nether", "end", "cherry"];
+const gear = document.getElementById("gear");
+const panel = document.getElementById("panel");
+const note = document.getElementById("note");
+const choices = panel.querySelectorAll("[data-world]");
+
+function setOpen(open) {
+  panel.hidden = !open;
+  gear.setAttribute("aria-expanded", open);
+}
+function setWorld(name) {
+  const gold = name === "gold";
+  document.body.className = name;
+  document.getElementById("label").textContent = gold ? "Тайник найден! Напиши в Discord и получи кое-что на сервере" : "IP-адрес сервера";
+  document.getElementById("ip").textContent = gold ? atob("ZnVmZWxfcG9kemFib3JuaQ==") : IP;
+  btn.textContent = copyText();
+  note.textContent = gold ? "Выпала легендарная тема!" : "Может выпасть легендарная тема, шанс 1%";
+  choices.forEach(c => c.setAttribute("aria-pressed", c.dataset.world === name));
+}
+gear.addEventListener("click", () => setOpen(panel.hidden));
+choices.forEach(c => c.addEventListener("click", () => setWorld(c.dataset.world)));
+document.getElementById("random").addEventListener("click", () => {
+  if (Math.random() < 0.01) { // 1%
+    setWorld("gold");
+    setOpen(false);
+    window.scrollTo({ top: 0 });
+  } else {
+    const others = worlds.filter(w => w !== document.body.className);
+    setWorld(others[Math.floor(Math.random() * others.length)]);
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+setWorld("");
 </script>
 </body>
 </html>
